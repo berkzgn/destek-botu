@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+# kişisel yardımcı dosyalar
+safari-ac.command
+vscode-ac.command
+github-yukle.command

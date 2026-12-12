@@ -1,0 +1,258 @@
+[
+  {
+    "order_number": "HP10421",
+    "customer_email": "emma.carter@example.com",
+    "order_date": "2026-12-11",
+    "status": "processing",
+    "shipping_method": "standard",
+    "carrier": null,
+    "tracking_number": null,
+    "estimated_delivery": null,
+    "items": [
+      {
+        "sku": "HP-HD-01",
+        "name": "Fleece Pullover Hoodie",
+        "color": "Forest Green",
+        "size": "M",
+        "qty": 1,
+        "unit_price_usd": 72
+      }
+    ],
+    "subtotal_usd": 72,
+    "shipping_usd": 6,
+    "total_usd": 78,
+    "note": null
+  },
+  {
+    "order_number": "HP10418",
+    "customer_email": "liam.nguyen@example.com",
+    "order_date": "2026-12-09",
+    "status": "shipped",
+    "shipping_method": "standard",
+    "carrier": "USPS",
+    "tracking_number": "9400 1000 0000 0000 1418 21",
+    "estimated_delivery": "2026-12-15",
+    "items": [
+      {
+        "sku": "HP-JN-01",
+        "name": "Slim Taper Jeans",
+        "color": "Indigo Rinse",
+        "size": "32",
+        "qty": 1,
+        "unit_price_usd": 89
+      },
+      {
+        "sku": "HP-TS-01",
+        "name": "Everyday Organic Tee",
+        "color": "White",
+        "size": "L",
+        "qty": 2,
+        "unit_price_usd": 28
+      }
+    ],
+    "subtotal_usd": 145,
+    "shipping_usd": 0,
+    "total_usd": 145,
+    "note": null
+  },
+  {
+    "order_number": "HP10415",
+    "customer_email": "sofia.rossi@example.com",
+    "order_date": "2026-12-08",
+    "status": "out_for_delivery",
+    "shipping_method": "express",
+    "carrier": "UPS",
+    "tracking_number": "1Z999AA10000010415",
+    "estimated_delivery": "2026-12-13",
+    "items": [
+      {
+        "sku": "HP-SW-01",
+        "name": "Merino Crewneck Sweater",
+        "color": "Camel",
+        "size": "S",
+        "qty": 1,
+        "unit_price_usd": 110
+      }
+    ],
+    "subtotal_usd": 110,
+    "shipping_usd": 18,
+    "total_usd": 128,
+    "note": null
+  },
+  {
+    "order_number": "HP10409",
+    "customer_email": "noah.smith@example.com",
+    "order_date": "2026-12-02",
+    "status": "delivered",
+    "shipping_method": "standard",
+    "carrier": "USPS",
+    "tracking_number": "9400 1000 0000 0000 1409 09",
+    "estimated_delivery": "2026-12-07",
+    "items": [
+      {
+        "sku": "HP-JK-02",
+        "name": "Lightweight Puffer Jacket",
+        "color": "Black",
+        "size": "L",
+        "qty": 1,
+        "unit_price_usd": 149
+      }
+    ],
+    "subtotal_usd": 149,
+    "shipping_usd": 0,
+    "total_usd": 149,
+    "note": null
+  },
+  {
+    "order_number": "HP10402",
+    "customer_email": "olivia.brown@example.com",
+    "order_date": "2026-11-28",
+    "status": "delivered",
+    "shipping_method": "international",
+    "carrier": "DHL",
+    "tracking_number": "JD014600000010402",
+    "estimated_delivery": "2026-12-05",
+    "items": [
+      {
+        "sku": "HP-DR-02",
+        "name": "Linen Wrap Dress",
+        "color": "Terracotta",
+        "size": "M",
+        "qty": 1,
+        "unit_price_usd": 98
+      }
+    ],
+    "subtotal_usd": 98,
+    "shipping_usd": 25,
+    "total_usd": 123,
+    "note": null
+  },
+  {
+    "order_number": "HP10396",
+    "customer_email": "james.lee@example.com",
+    "order_date": "2026-11-25",
+    "status": "return_in_progress",
+    "shipping_method": "standard",
+    "carrier": "USPS",
+    "tracking_number": "9400 1000 0000 0000 1396 01",
+    "estimated_delivery": "2026-11-30",
+    "items": [
+      {
+        "sku": "HP-CH-01",
+        "name": "Stretch Chino Pants",
+        "color": "Navy",
+        "size": "34",
+        "qty": 1,
+        "unit_price_usd": 69
+      }
+    ],
+    "subtotal_usd": 69,
+    "shipping_usd": 6,
+    "total_usd": 75,
+    "note": "Return label sent 2026-12-03. Waiting for the package to arrive at the warehouse."
+  },
+  {
+    "order_number": "HP10390",
+    "customer_email": "ava.martin@example.com",
+    "order_date": "2026-11-20",
+    "status": "refunded",
+    "shipping_method": "standard",
+    "carrier": "USPS",
+    "tracking_number": "9400 1000 0000 0000 1390 12",
+    "estimated_delivery": "2026-11-25",
+    "items": [
+      {
+        "sku": "HP-TS-02",
+        "name": "Heavyweight Boxy Tee",
+        "color": "Black",
+        "size": "M",
+        "qty": 1,
+        "unit_price_usd": 38
+      }
+    ],
+    "subtotal_usd": 38,
+    "shipping_usd": 6,
+    "total_usd": 44,
+    "note": "Refund of $38.00 issued 2026-12-04 to the original Visa card."
+  },
+  {
+    "order_number": "HP10424",
+    "customer_email": "mia.wilson@example.com",
+    "order_date": "2026-12-12",
+    "status": "cancelled",
+    "shipping_method": "standard",
+    "carrier": null,
+    "tracking_number": null,
+    "estimated_delivery": null,
+    "items": [
+      {
+        "sku": "HP-AC-01",
+        "name": "Ribbed Beanie",
+        "color": "Rust",
+        "size": "One Size",
+        "qty": 1,
+        "unit_price_usd": 32
+      }
+    ],
+    "subtotal_usd": 32,
+    "shipping_usd": 6,
+    "total_usd": 38,
+    "note": "Cancelled by the customer within 1 hour of ordering. Full refund issued."
+  },
+  {
+    "order_number": "HP10412",
+    "customer_email": "lucas.garcia@example.com",
+    "order_date": "2026-12-05",
+    "status": "shipped",
+    "shipping_method": "standard",
+    "carrier": "USPS",
+    "tracking_number": "9400 1000 0000 0000 1412 44",
+    "estimated_delivery": "2026-12-11",
+    "items": [
+      {
+        "sku": "HP-LS-01",
+        "name": "Waffle Knit Long Sleeve",
+        "color": "Charcoal",
+        "size": "M",
+        "qty": 1,
+        "unit_price_usd": 45
+      }
+    ],
+    "subtotal_usd": 45,
+    "shipping_usd": 6,
+    "total_usd": 51,
+    "note": "Tracking has not updated since 2026-12-06 (last scan: Denver, CO). Expected delivery date has passed."
+  },
+  {
+    "order_number": "HP10419",
+    "customer_email": "isabella.k@example.com",
+    "order_date": "2026-12-10",
+    "status": "shipped",
+    "shipping_method": "international",
+    "carrier": "DHL",
+    "tracking_number": "JD014600000010419",
+    "estimated_delivery": "2026-12-17",
+    "items": [
+      {
+        "sku": "HP-JK-01",
+        "name": "Water-Resistant Chore Jacket",
+        "color": "Tan",
+        "size": "M",
+        "qty": 1,
+        "unit_price_usd": 135
+      },
+      {
+        "sku": "HP-AC-02",
+        "name": "Canvas Tote Bag",
+        "color": "Natural",
+        "size": "One Size",
+        "qty": 1,
+        "unit_price_usd": 29
+      }
+    ],
+    "subtotal_usd": 164,
+    "shipping_usd": 25,
+    "total_usd": 189,
+    "note": null
+  }
+]

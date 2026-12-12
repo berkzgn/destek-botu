@@ -1,0 +1,546 @@
+[
+  {
+    "sku": "HP-TS-01",
+    "name": "Everyday Organic Tee",
+    "category": "T-Shirts",
+    "price_usd": 28,
+    "material": "100% organic cotton, 180 gsm",
+    "colors": [
+      "White",
+      "Black",
+      "Heather Grey",
+      "Navy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 5,
+      "S": 2,
+      "M": 8,
+      "L": 15,
+      "XL": 0,
+      "XXL": 0
+    },
+    "fit_notes": "True to size, relaxed through the body.",
+    "care": "Machine wash cold, tumble dry low.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-TS-02",
+    "name": "Heavyweight Boxy Tee",
+    "category": "T-Shirts",
+    "price_usd": 38,
+    "material": "100% cotton, 260 gsm",
+    "colors": [
+      "Off-White",
+      "Black",
+      "Olive"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 20,
+      "S": 12,
+      "M": 0,
+      "L": 5,
+      "XL": 12,
+      "XXL": 0
+    },
+    "fit_notes": "Boxy, oversized fit. Size down for a regular fit.",
+    "care": "Machine wash cold, hang dry to avoid shrinkage.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-LS-01",
+    "name": "Waffle Knit Long Sleeve",
+    "category": "Tops",
+    "price_usd": 45,
+    "material": "60% cotton, 40% polyester waffle",
+    "colors": [
+      "Oatmeal",
+      "Charcoal"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_by_size": {
+      "XS": 12,
+      "S": 2,
+      "M": 0,
+      "L": 0,
+      "XL": 8
+    },
+    "fit_notes": "Slim fit. Size up if between sizes.",
+    "care": "Machine wash cold, lay flat to dry.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-SH-01",
+    "name": "Oxford Button-Down Shirt",
+    "category": "Shirts",
+    "price_usd": 62,
+    "material": "100% cotton oxford",
+    "colors": [
+      "Light Blue",
+      "White",
+      "Pink Stripe"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 8,
+      "S": 0,
+      "M": 2,
+      "L": 0,
+      "XL": 12,
+      "XXL": 8
+    },
+    "fit_notes": "Tailored fit through chest and waist.",
+    "care": "Machine wash warm, iron on medium.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-SH-02",
+    "name": "Linen Camp Collar Shirt",
+    "category": "Shirts",
+    "price_usd": 68,
+    "material": "100% European linen",
+    "colors": [
+      "Sand",
+      "Sage",
+      "White"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "S": 0,
+      "M": 20,
+      "L": 12,
+      "XL": 0,
+      "XXL": 2
+    },
+    "fit_notes": "Relaxed fit with a boxy cut.",
+    "care": "Hand wash or gentle cycle cold. Linen softens with each wash.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-HD-01",
+    "name": "Fleece Pullover Hoodie",
+    "category": "Hoodies & Sweatshirts",
+    "price_usd": 72,
+    "material": "80% cotton, 20% recycled polyester fleece",
+    "colors": [
+      "Black",
+      "Heather Grey",
+      "Forest Green",
+      "Navy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 15,
+      "S": 15,
+      "M": 12,
+      "L": 0,
+      "XL": 12,
+      "XXL": 12
+    },
+    "fit_notes": "Regular fit. Size up for an oversized look.",
+    "care": "Machine wash cold inside out, tumble dry low.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-HD-02",
+    "name": "Zip-Up Hoodie",
+    "category": "Hoodies & Sweatshirts",
+    "price_usd": 78,
+    "material": "80% cotton, 20% polyester",
+    "colors": [
+      "Charcoal",
+      "Navy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 8,
+      "S": 0,
+      "M": 2,
+      "L": 0,
+      "XL": 12,
+      "XXL": 20
+    },
+    "fit_notes": "Regular fit.",
+    "care": "Machine wash cold, tumble dry low.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-SW-01",
+    "name": "Merino Crewneck Sweater",
+    "category": "Knitwear",
+    "price_usd": 110,
+    "material": "100% extra-fine merino wool",
+    "colors": [
+      "Camel",
+      "Navy",
+      "Burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_by_size": {
+      "XS": 2,
+      "S": 5,
+      "M": 8,
+      "L": 2,
+      "XL": 12
+    },
+    "fit_notes": "Slim fit. Size up for layering over shirts.",
+    "care": "Hand wash cold or dry clean. Lay flat to dry.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-JN-01",
+    "name": "Slim Taper Jeans",
+    "category": "Denim",
+    "price_usd": 89,
+    "material": "98% cotton, 2% elastane stretch denim, 12 oz",
+    "colors": [
+      "Indigo Rinse",
+      "Washed Black"
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38"
+    ],
+    "stock_by_size": {
+      "28": 0,
+      "30": 12,
+      "32": 5,
+      "34": 12,
+      "36": 20,
+      "38": 15
+    },
+    "fit_notes": "Slim through thigh, tapered leg. Inseam 32 in. Waist sizes in inches.",
+    "care": "Wash inside out, cold. Hang dry to preserve color.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-JN-02",
+    "name": "Relaxed Straight Jeans",
+    "category": "Denim",
+    "price_usd": 95,
+    "material": "100% cotton rigid denim, 13.5 oz",
+    "colors": [
+      "Mid Wash",
+      "Raw Indigo"
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38"
+    ],
+    "stock_by_size": {
+      "28": 2,
+      "30": 0,
+      "32": 12,
+      "34": 12,
+      "36": 15,
+      "38": 2
+    },
+    "fit_notes": "Relaxed thigh, straight leg. Rigid denim stretches about half a size with wear.",
+    "care": "Wash rarely, inside out, cold.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-CH-01",
+    "name": "Stretch Chino Pants",
+    "category": "Pants",
+    "price_usd": 69,
+    "material": "97% cotton, 3% elastane twill",
+    "colors": [
+      "Khaki",
+      "Navy",
+      "Olive",
+      "Stone"
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38"
+    ],
+    "stock_by_size": {
+      "28": 5,
+      "30": 0,
+      "32": 12,
+      "34": 15,
+      "36": 0,
+      "38": 12
+    },
+    "fit_notes": "Slim fit. Inseam 32 in.",
+    "care": "Machine wash cold, tumble dry low.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-JG-01",
+    "name": "Fleece Joggers",
+    "category": "Pants",
+    "price_usd": 58,
+    "material": "80% cotton, 20% recycled polyester",
+    "colors": [
+      "Heather Grey",
+      "Black"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 0,
+      "S": 12,
+      "M": 2,
+      "L": 8,
+      "XL": 15,
+      "XXL": 12
+    },
+    "fit_notes": "Regular fit with tapered cuffs.",
+    "care": "Machine wash cold, tumble dry low.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-JK-01",
+    "name": "Water-Resistant Chore Jacket",
+    "category": "Outerwear",
+    "price_usd": 135,
+    "material": "100% cotton canvas with DWR coating",
+    "colors": [
+      "Tan",
+      "Black"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "S": 8,
+      "M": 20,
+      "L": 5,
+      "XL": 8,
+      "XXL": 12
+    },
+    "fit_notes": "Regular fit, room for a sweater underneath.",
+    "care": "Spot clean. Do not tumble dry.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-JK-02",
+    "name": "Lightweight Puffer Jacket",
+    "category": "Outerwear",
+    "price_usd": 149,
+    "material": "Recycled nylon shell, recycled polyester insulation",
+    "colors": [
+      "Black",
+      "Navy",
+      "Olive"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "stock_by_size": {
+      "XS": 8,
+      "S": 5,
+      "M": 5,
+      "L": 2,
+      "XL": 20,
+      "XXL": 2
+    },
+    "fit_notes": "Regular fit. Packs into its own pocket.",
+    "care": "Machine wash cold on gentle, tumble dry low with dryer balls.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-DR-01",
+    "name": "Ribbed Midi Dress",
+    "category": "Dresses",
+    "price_usd": 74,
+    "material": "95% viscose, 5% elastane rib knit",
+    "colors": [
+      "Black",
+      "Mocha",
+      "Sage"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_by_size": {
+      "XS": 15,
+      "S": 20,
+      "M": 2,
+      "L": 0,
+      "XL": 12
+    },
+    "fit_notes": "Body-con fit. Very stretchy; true to size.",
+    "care": "Machine wash cold, lay flat to dry.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-DR-02",
+    "name": "Linen Wrap Dress",
+    "category": "Dresses",
+    "price_usd": 98,
+    "material": "100% linen",
+    "colors": [
+      "White",
+      "Terracotta"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_by_size": {
+      "XS": 5,
+      "S": 12,
+      "M": 8,
+      "L": 5,
+      "XL": 15
+    },
+    "fit_notes": "Adjustable wrap tie; fits a range of sizes.",
+    "care": "Hand wash cold, line dry.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-AC-01",
+    "name": "Ribbed Beanie",
+    "category": "Accessories",
+    "price_usd": 32,
+    "material": "100% merino wool",
+    "colors": [
+      "Black",
+      "Rust",
+      "Grey"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "stock_by_size": {
+      "One Size": 8
+    },
+    "fit_notes": "One size fits most adults.",
+    "care": "Hand wash cold, lay flat.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-AC-02",
+    "name": "Canvas Tote Bag",
+    "category": "Accessories",
+    "price_usd": 29,
+    "material": "16 oz organic cotton canvas",
+    "colors": [
+      "Natural",
+      "Black"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "stock_by_size": {
+      "One Size": 5
+    },
+    "fit_notes": "15 x 16 in with 10 in handle drop. Fits a 14-inch laptop.",
+    "care": "Spot clean.",
+    "returnable": true
+  },
+  {
+    "sku": "HP-AC-03",
+    "name": "Everyday Crew Socks (3-Pack)",
+    "category": "Accessories",
+    "price_usd": 22,
+    "material": "75% combed cotton, 23% nylon, 2% elastane",
+    "colors": [
+      "White",
+      "Black",
+      "Mixed"
+    ],
+    "sizes": [
+      "S/M (US 5-9)",
+      "L/XL (US 10-13)"
+    ],
+    "stock_by_size": {
+      "S/M (US 5-9)": 12,
+      "L/XL (US 10-13)": 0
+    },
+    "fit_notes": "Choose by US shoe size. Socks are final sale for hygiene reasons.",
+    "care": "Machine wash warm, tumble dry low.",
+    "returnable": false
+  }
+]
