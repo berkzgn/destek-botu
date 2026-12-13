@@ -89,10 +89,16 @@
   let sessionId = null, greeted = false, busy = false;
   const history = [];
 
+  // Botun **kalın** ve madde işaretli yazılarını güvenli şekilde göster (önce HTML kaçışı yapılır)
+  function render(text) {
+    const esc = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^\s*[*-] /gm, '• ');
+  }
+
   function add(text, who) {
     const d = document.createElement('div');
     d.className = 'm ' + who;
-    d.textContent = text;
+    if (who === 'bot') d.innerHTML = render(text); else d.textContent = text;
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
