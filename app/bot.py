@@ -6,8 +6,10 @@ Gemini, cevap vermeden önce üç araçtan (tool) gerekeni çağırır:
   - lookup_order: sipariş takibi (sipariş no + e-posta birlikte doğru olmalı)
 Cevaplar yalnızca bu araçların döndürdüğü bilgilere dayanır.
 """
+import contextvars
 import datetime as dt
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -21,8 +23,19 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 _gemini = genai.Client(api_key=os.getenv("GEMINI_API_KEY", "").strip())
 _db = create_client(os.getenv("SUPABASE_URL", "").strip(), os.getenv("SUPABASE_KEY", "").strip())
 
-STORE = "Harbor & Pine"
-SUPPORT_EMAIL = "support@harborandpine.example"
+CURRENT_STORE = contextvars.ContextVar("store_id", default="harbor-pine")
+_store_cache: dict[str, tuple[float, dict | None]] = {}
+
+
+def get_store(store_id: str) -> dict | None:
+    """stores tablosundan mağaza ayarı; 5 dk önbellek."""
+    hit = _store_cache.get(store_id)
+    if hit and time.time() - hit[0] < 300:
+        return hit[1]
+    rows = _db.table("stores").select("*").eq("id", store_id).eq("active", True).execute().data
+    store = rows[0] if rows else None
+    _store_cache[store_id] = (time.time(), store)
+    return store
 
 
 # ------------------------------------------------------------------ araçlar
@@ -37,14 +50,15 @@ def search_knowledge_base(query: str) -> dict:
     Args:
         query: Short English keywords describing what to look up, e.g. "return policy refund time".
     """
-    rows = _db.rpc("search_kb", {"query": query, "match_count": 4}).execute().data
+    sid = CURRENT_STORE.get()
+    rows = _db.rpc("search_kb", {"query": query, "match_count": 4, "p_store": sid}).execute().data
     if not rows:
         # Kelimeler tam eşleşmezse daha gevşek arama: her kelimeyi ayrı dene
         words = [w for w in query.split() if len(w) > 3]
         seen = set()
         rows = []
         for w in words[:4]:
-            for r in _db.rpc("search_kb", {"query": w, "match_count": 2}).execute().data:
+            for r in _db.rpc("search_kb", {"query": w, "match_count": 2, "p_store": sid}).execute().data:
                 if r["heading"] not in seen:
                     seen.add(r["heading"])
                     rows.append(r)
@@ -61,7 +75,8 @@ def search_products(query: str) -> dict:
     Args:
         query: Product keywords in English, e.g. "hoodie", "linen shirt", "jeans", "merino".
     """
-    products = _db.table("products").select("*").execute().data
+    sid = CURRENT_STORE.get()
+    products = _db.table("products").select("*").eq("store_id", sid).execute().data
     terms = [t.lower() for t in query.split() if t.strip()]
 
     def score(p):
@@ -92,8 +107,9 @@ def lookup_order(order_number: str, email: str) -> dict:
         order_number: The order number, e.g. "HP10418".
         email: The email address the customer used when ordering.
     """
+    sid = CURRENT_STORE.get()
     no = order_number.strip().upper().lstrip("#")
-    rows = _db.table("orders").select("*").eq("order_number", no).execute().data
+    rows = _db.table("orders").select("*").eq("store_id", sid).eq("order_number", no).execute().data
     # Güvenlik: sipariş no ve e-posta birlikte eşleşmezse hiçbir bilgi verme
     if not rows or rows[0]["customer_email"].lower() != email.strip().lower():
         return {"found": False,
@@ -115,9 +131,10 @@ TOOLS = [search_knowledge_base, search_products, lookup_order]
 
 # ------------------------------------------------------------------ talimat
 
-def system_prompt() -> str:
+def system_prompt(store: dict) -> str:
+    STORE, SUPPORT_EMAIL = store["name"], store["support_email"]
     today = dt.date.today().isoformat()
-    return f"""You are the customer support assistant for {STORE}, an online clothing store.
+    return f"""You are the customer support assistant for {STORE}, an online store.
 Today's date is {today}.
 
 How to answer:
@@ -135,7 +152,8 @@ How to answer:
 - You cannot change orders, issue refunds or apply discounts yourself. Explain the policy
   and the next step, and offer to pass the request to the team.
 - Keep answers short and friendly: 2 to 5 sentences, or a short list when comparing items.
-- Prices are in US dollars."""
+- State prices exactly as they appear in the store data. Do not assume or convert a currency;
+  if the knowledge base names the currency, use it."""
 
 
 # ------------------------------------------------------------------ sohbet
@@ -146,9 +164,9 @@ MAX_HISTORY = 20   # modele gönderilen en fazla önceki mesaj
 MAX_TURNS = 30     # bir sohbette en fazla kullanıcı mesajı
 
 
-def _config():
+def _config(store: dict):
     return types.GenerateContentConfig(
-        system_instruction=system_prompt(),
+        system_instruction=system_prompt(store),
         tools=TOOLS,
         temperature=0.3,
     )
@@ -157,13 +175,19 @@ def _config():
 def _log(session_id: str, role: str, message: str):
     try:
         _db.table("chat_logs").insert(
-            {"session_id": session_id, "role": role, "message": message[:4000]}).execute()
+            {"session_id": session_id, "role": role, "message": message[:4000],
+             "store_id": CURRENT_STORE.get()}).execute()
     except Exception:
         pass  # kayıt hatası sohbeti durdurmasın
 
 
-def reply(session_id: str, message: str, history: list | None = None) -> str:
+def reply(store_id: str, session_id: str, message: str, history: list | None = None) -> str:
     """history: [{"role": "user"|"model", "text": "..."}] — tarayıcının tuttuğu önceki mesajlar."""
+    store = get_store(store_id)
+    if not store:
+        return "This assistant is not available."
+    CURRENT_STORE.set(store_id)
+    SUPPORT_EMAIL = store["support_email"]
     history = history or []
     if sum(1 for h in history if h.get("role") == "user") >= MAX_TURNS:
         return "This demo chat has reached its message limit. Please refresh the page to start a new chat."
@@ -177,7 +201,7 @@ def reply(session_id: str, message: str, history: list | None = None) -> str:
 
     _log(session_id, "user", message)
     try:
-        answer = _gemini.models.generate_content(model=MODEL, contents=contents, config=_config()).text or ""
+        answer = _gemini.models.generate_content(model=MODEL, contents=contents, config=_config(store)).text or ""
     except Exception as e:  # ücretsiz katmanda hız sınırı vb.
         text = str(e)
         if "429" in text or "RESOURCE_EXHAUSTED" in text:
@@ -195,11 +219,11 @@ if __name__ == "__main__":
     # Terminalde hızlı deneme: python -m app.bot
     import uuid
     sid, past = str(uuid.uuid4()), []
-    print(f"{STORE} destek botu. Çıkmak için 'q' yaz.\n")
+    print(f"{get_store('harbor-pine')['name']} destek botu. Çıkmak için 'q' yaz.\n")
     while True:
         q = input("Sen: ").strip()
         if q.lower() in {"q", "quit", "exit"}:
             break
-        a = reply(sid, q, past)
+        a = reply("harbor-pine", sid, q, past)
         past += [{"role": "user", "text": q}, {"role": "model", "text": a}]
         print("Bot:", a, "\n")

@@ -1,8 +1,10 @@
 """Demo verilerini (veri/ klasörü) Supabase tablolarına yükler.
 
-Çalıştırma: python yukle.py
+Çalıştırma: python yukle.py                      (demo: harbor-pine, veri/ klasörü)
+            python yukle.py --store magaza-adi --dir musteriler/magaza-adi
 Tekrar çalıştırmak güvenlidir: ürünler ve siparişler güncellenir, bilgi tabanı yeniden yazılır.
 """
+import argparse
 import json
 import os
 import re
@@ -11,8 +13,13 @@ from pathlib import Path
 from dotenv import load_dotenv
 from supabase import create_client
 
+ap = argparse.ArgumentParser()
+ap.add_argument("--store", default="harbor-pine")
+ap.add_argument("--dir", default="veri")        # mağaza verisinin klasörü
+ARGS = ap.parse_args()
+
 KLASOR = Path(__file__).parent
-VERI = KLASOR / "veri"
+VERI = KLASOR / ARGS.dir   # göreli yol proje klasörüne göre; mutlak yol da olur
 BILGI_DOSYALARI = ["policies.md", "size_guide.md", "faq.md"]
 
 
@@ -41,22 +48,33 @@ def parcala(metin: str, kaynak: str):
 def main():
     db = baglan()
 
+    print(f"Mağaza: {ARGS.store}  Klasör: {VERI}")
+
     urunler = json.loads((VERI / "products.json").read_text(encoding="utf-8"))
+    for x in urunler:
+        x["store_id"] = ARGS.store
     db.table("products").upsert(urunler).execute()
     print(f"Ürünler yüklendi: {len(urunler)}")
 
-    siparisler = json.loads((VERI / "orders.json").read_text(encoding="utf-8"))
-    db.table("orders").upsert(siparisler).execute()
-    print(f"Siparişler yüklendi: {len(siparisler)}")
+    if os.path.exists(VERI / "orders.json"):
+        siparisler = json.loads((VERI / "orders.json").read_text(encoding="utf-8"))
+        for x in siparisler:
+            x["store_id"] = ARGS.store
+        db.table("orders").upsert(siparisler).execute()
+        print(f"Siparişler yüklendi: {len(siparisler)}")
+    else:
+        print("orders.json yok, siparişler atlandı")
 
     parcalar = []
     for ad in BILGI_DOSYALARI:
         parcalar += parcala((VERI / ad).read_text(encoding="utf-8"), ad)
-    db.table("kb_chunks").delete().gte("id", 0).execute()
+    for x in parcalar:
+        x["store_id"] = ARGS.store
+    db.table("kb_chunks").delete().eq("store_id", ARGS.store).execute()
     db.table("kb_chunks").insert(parcalar).execute()
     print(f"Bilgi tabanı bölümleri yüklendi: {len(parcalar)}")
 
-    deneme = db.rpc("search_kb", {"query": "return refund", "match_count": 2}).execute()
+    deneme = db.rpc("search_kb", {"query": "return refund", "match_count": 2, "p_store": ARGS.store}).execute()
     basliklar = [r["heading"] for r in deneme.data]
     print(f"Arama testi ('return refund'): {basliklar}")
     print("\nVERİLER YÜKLENDİ")

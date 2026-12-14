@@ -12,12 +12,20 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from app.bot import reply
+from app.bot import get_store, reply
 
 app = FastAPI(title="Harbor & Pine Support Bot", docs_url=None, redoc_url=None)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],              # asıl kontrol /api/chat içinde, mağaza bazında
+    allow_methods=["GET", "POST"],
+    allow_headers=["content-type"],
+)
+OWN_ORIGIN = "https://destek-botu.vercel.app"
 STATIC = Path(__file__).parent / "static"
 
 # ---- Kötüye kullanım koruması (herkese açık demo, ücretsiz Gemini kotası) ----
@@ -59,6 +67,7 @@ class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
     session_id: str | None = Field(default=None, max_length=64)
     history: list[Turn] = Field(default_factory=list, max_length=60)
+    store_id: str = Field(default="harbor-pine", pattern=r"^[a-z0-9-]{2,40}$")
 
 
 class ChatOut(BaseModel):
@@ -80,8 +89,29 @@ async def chat(body: ChatIn, request: Request):
     if not _allowed(_client_ip(request)):
         return ChatOut(reply="You're sending messages a bit fast. Please wait a minute and try again.",
                        session_id=sid)
-    answer = await run_in_threadpool(reply, sid, text, [t.model_dump() for t in body.history])
+    store = await run_in_threadpool(get_store, body.store_id)
+    if not store:
+        raise HTTPException(404, "Unknown store")
+    origin = request.headers.get("origin")
+    if origin and origin not in (store["allowed_origins"] or []) + [OWN_ORIGIN] \
+       and not origin.startswith("http://localhost"):
+        raise HTTPException(403, "Origin not allowed")
+    answer = await run_in_threadpool(reply, body.store_id, sid, text, [t.model_dump() for t in body.history])
     return ChatOut(reply=answer, session_id=sid)
+
+
+@app.get("/api/store/{store_id}")
+async def store_config(store_id: str):
+    s = await run_in_threadpool(get_store, store_id)
+    if not s:
+        raise HTTPException(404, "Unknown store")
+    return {k: s[k] for k in ("name", "brand_color", "greeting", "chips")}
+
+
+@app.get("/widget.js")
+def widget():
+    return FileResponse(STATIC / "widget.js", media_type="application/javascript",
+                        headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/health")
