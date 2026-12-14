@@ -13,6 +13,7 @@
 
   const esc = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const render = t => esc(t)
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/^[-*] (.+)$/gm, "• $1")
     .replace(/\n/g, "<br>");
@@ -33,6 +34,7 @@
     .log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fafaf8}
     .m{max-width:85%;padding:9px 12px;border-radius:12px;color:#1c1e1c;background:#eeeeea;align-self:flex-start;word-wrap:break-word}
     .m.u{background:var(--c);color:#fff;align-self:flex-end}
+    code{background:rgba(0,0,0,.07);font:12px ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 5px;border-radius:4px}
     .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:#fafaf8}
     .chips button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer;font:12px system-ui}
     form{display:flex;border-top:1px solid #eee}

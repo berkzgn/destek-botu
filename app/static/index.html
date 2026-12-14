@@ -92,7 +92,7 @@
   // Botun **kalın** ve madde işaretli yazılarını güvenli şekilde göster (önce HTML kaçışı yapılır)
   function render(text) {
     const esc = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^\s*[*-] /gm, '• ');
+    return esc.replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^\s*[*-] /gm, '• ');
   }
 
   function add(text, who) {
