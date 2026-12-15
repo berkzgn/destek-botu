@@ -14,9 +14,10 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app.bot import get_store, reply
+from app.bot import get_store, reply_rich
 
 app = FastAPI(title="Harbor & Pine Support Bot", docs_url=None, redoc_url=None)
 app.add_middleware(
@@ -27,6 +28,7 @@ app.add_middleware(
 )
 OWN_ORIGIN = "https://destek-botu.vercel.app"
 STATIC = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 # ---- Kötüye kullanım koruması (herkese açık demo, ücretsiz Gemini kotası) ----
 PER_MINUTE = 6      # bir IP'den dakikada en fazla mesaj
@@ -73,6 +75,9 @@ class ChatIn(BaseModel):
 class ChatOut(BaseModel):
     reply: str
     session_id: str
+    cards: list[dict] = Field(default_factory=list)
+    order: dict | None = None
+    lang: str = "en"
 
 
 @app.get("/")
@@ -96,8 +101,8 @@ async def chat(body: ChatIn, request: Request):
     if origin and origin not in (store["allowed_origins"] or []) + [OWN_ORIGIN] \
        and not origin.startswith("http://localhost"):
         raise HTTPException(403, "Origin not allowed")
-    answer = await run_in_threadpool(reply, body.store_id, sid, text, [t.model_dump() for t in body.history])
-    return ChatOut(reply=answer, session_id=sid)
+    res = await run_in_threadpool(reply_rich, body.store_id, sid, text, [t.model_dump() for t in body.history])
+    return ChatOut(reply=res["reply"], session_id=sid, cards=res["cards"], order=res["order"], lang=res["lang"])
 
 
 @app.get("/api/store/{store_id}")

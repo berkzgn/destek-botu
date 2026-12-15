@@ -15,9 +15,12 @@ create table if not exists public.products (
   stock_by_size  jsonb not null default '{}'::jsonb,
   fit_notes      text,
   care           text,
+  image_url      text,
   returnable     boolean not null default true,
   updated_at     timestamptz not null default now()
 );
+-- Mevcut veritabanına görsel sütunu eklemek için:
+alter table public.products add column if not exists image_url text;
 
 -- 2) Siparişler (sipariş takibi için; demo verisi hayalidir)
 create table if not exists public.orders (

@@ -9,6 +9,7 @@ Cevaplar yalnızca bu araçların döndürdüğü bilgilere dayanır.
 import contextvars
 import datetime as dt
 import os
+import re
 import time
 from pathlib import Path
 
@@ -24,6 +25,7 @@ _gemini = genai.Client(api_key=os.getenv("GEMINI_API_KEY", "").strip())
 _db = create_client(os.getenv("SUPABASE_URL", "").strip(), os.getenv("SUPABASE_KEY", "").strip())
 
 CURRENT_STORE = contextvars.ContextVar("store_id", default="harbor-pine")
+_turn_artifacts: contextvars.ContextVar[dict | None] = contextvars.ContextVar("turn_artifacts", default=None)
 _store_cache: dict[str, tuple[float, dict | None]] = {}
 
 
@@ -86,16 +88,31 @@ def search_products(query: str) -> dict:
     if terms:
         products = sorted((p for p in products if score(p) > 0), key=score, reverse=True)
     results = []
+    art = _turn_artifacts.get()
     for p in products[:6]:
         in_stock = [s for s, n in p["stock_by_size"].items() if n > 0]
         sold_out = [s for s, n in p["stock_by_size"].items() if n == 0]
-        results.append({
+        low_stock = [s for s, n in p["stock_by_size"].items() if 0 < n <= 2]
+        item = {
             "name": p["name"], "sku": p["sku"], "category": p["category"],
             "price_usd": float(p["price_usd"]), "material": p["material"],
             "colors": p["colors"], "sizes_in_stock": in_stock, "sizes_sold_out": sold_out,
-            "low_stock_sizes": [s for s, n in p["stock_by_size"].items() if 0 < n <= 2],
+            "low_stock_sizes": low_stock,
             "fit_notes": p["fit_notes"], "care": p["care"], "returnable": p["returnable"],
-        })
+        }
+        results.append(item)
+        if art is not None:
+            img = p.get("image_url") or (f"/static/products/{p['sku']}.svg" if sid == "harbor-pine" else None)
+            art["products"][p["sku"]] = {
+                "sku": p["sku"],
+                "name": p["name"],
+                "category": p["category"],
+                "price_usd": float(p["price_usd"]),
+                "colors": p["colors"],
+                "sizes_in_stock": in_stock,
+                "low_stock_sizes": low_stock,
+                "image_url": img,
+            }
     return {"products": results, "count": len(results)}
 
 
@@ -115,7 +132,7 @@ def lookup_order(order_number: str, email: str) -> dict:
         return {"found": False,
                 "message": "No order matches that order number and email together."}
     o = rows[0]
-    return {
+    order_data = {
         "found": True,
         "order_number": o["order_number"], "order_date": o["order_date"],
         "status": o["status"], "shipping_method": o["shipping_method"],
@@ -124,6 +141,15 @@ def lookup_order(order_number: str, email: str) -> dict:
         "items": [f'{i["qty"]} x {i["name"]} ({i["color"]}, size {i["size"]})' for i in o["items"]],
         "total_usd": float(o["total_usd"]), "status_note": o["note"],
     }
+    art = _turn_artifacts.get()
+    if art is not None:
+        est = o.get("estimated_delivery")
+        delayed = bool(
+            est and est < dt.date.today().isoformat()
+            and o["status"] in ("processing", "shipped", "out_for_delivery")
+        )
+        art["order"] = {**order_data, "delayed": delayed}
+    return order_data
 
 
 TOOLS = [search_knowledge_base, search_products, lookup_order]
@@ -152,6 +178,7 @@ How to answer:
 - You cannot change orders, issue refunds or apply discounts yourself. Explain the policy
   and the next step, and offer to pass the request to the team.
 - Keep answers short and friendly: 2 to 5 sentences, or a short list when comparing items.
+- When recommending or mentioning a product from search_products, include its exact product name so customers can identify it clearly.
 - State prices exactly as they appear in the store data. Do not assume or convert a currency;
   if the knowledge base names the currency, use it."""
 
@@ -181,16 +208,33 @@ def _log(session_id: str, role: str, message: str):
         pass  # kayıt hatası sohbeti durdurmasın
 
 
-def reply(store_id: str, session_id: str, message: str, history: list | None = None) -> str:
-    """history: [{"role": "user"|"model", "text": "..."}] — tarayıcının tuttuğu önceki mesajlar."""
+_TR_WORDS_RE = re.compile(
+    r"\b(sipariş|siparis|kargo|beden|fiyat|ürün|urun|merhaba|selam|teşekkür|tesekkur|"
+    r"teslim|iade|stok|sepet|öneri|onerir|nerede|nedir|nasıl|nasil|kaç|kac|ekle)\b"
+)
+
+
+def _detect_lang(message: str, answer: str) -> str:
+    """Müşteri mesajı ve bot yanıtına göre TR/EN dilini belirler."""
+    combined = f"{message}\n{answer}".lower()
+    if any(ch in combined for ch in "çğıöşü") or _TR_WORDS_RE.search(combined):
+        return "tr"
+    return "en"
+
+
+def reply_rich(store_id: str, session_id: str, message: str, history: list | None = None) -> dict:
+    """Metin yanıtının yanında önerilen ürün kartlarını ve doğrulanan siparişi döndürür."""
     store = get_store(store_id)
     if not store:
-        return "This assistant is not available."
+        return {"reply": "This assistant is not available.", "cards": [], "order": None, "lang": "en"}
     CURRENT_STORE.set(store_id)
     SUPPORT_EMAIL = store["support_email"]
     history = history or []
     if sum(1 for h in history if h.get("role") == "user") >= MAX_TURNS:
-        return "This demo chat has reached its message limit. Please refresh the page to start a new chat."
+        return {
+            "reply": "This demo chat has reached its message limit. Please refresh the page to start a new chat.",
+            "cards": [], "order": None, "lang": _detect_lang(message, ""),
+        }
     contents = []
     for h in history[-MAX_HISTORY:]:
         role = "model" if h.get("role") == "model" else "user"
@@ -200,6 +244,8 @@ def reply(store_id: str, session_id: str, message: str, history: list | None = N
     contents.append(types.Content(role="user", parts=[types.Part(text=message)]))
 
     _log(session_id, "user", message)
+    artifacts = {"products": {}, "order": None}
+    token = _turn_artifacts.set(artifacts)
     try:
         answer = _gemini.models.generate_content(model=MODEL, contents=contents, config=_config(store)).text or ""
     except Exception as e:  # ücretsiz katmanda hız sınırı vb.
@@ -210,9 +256,28 @@ def reply(store_id: str, session_id: str, message: str, history: list | None = N
         else:
             answer = f"Sorry, something went wrong on my side. Please email {SUPPORT_EMAIL}."
             print("HATA:", text[:500])
+    finally:
+        _turn_artifacts.reset(token)
+
     answer = answer.strip() or f"Sorry, I couldn't find an answer. Please email {SUPPORT_EMAIL}."
     _log(session_id, "assistant", answer)
-    return answer
+
+    lower_ans = answer.lower()
+    cards = [
+        p for p in artifacts["products"].values()
+        if p["name"].lower() in lower_ans or p["sku"].lower() in lower_ans
+    ][:4]
+    return {
+        "reply": answer,
+        "cards": cards,
+        "order": artifacts["order"],
+        "lang": _detect_lang(message, answer),
+    }
+
+
+def reply(store_id: str, session_id: str, message: str, history: list | None = None) -> str:
+    """history: [{"role": "user"|"model", "text": "..."}] — tarayıcının tuttuğu önceki mesajlar."""
+    return reply_rich(store_id, session_id, message, history)["reply"]
 
 
 if __name__ == "__main__":

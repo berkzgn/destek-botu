@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Everyday Crew Socks (3-Pack)">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+    <path d="M62 42 L90 42 L90 120 L118 134 C126 138, 124 156, 110 156 L72 146 C64 144, 62 136, 62 126 Z" fill="#f5f4ef" stroke="#d8d5cc" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M98 48 L124 48 L124 114 L148 126 C156 130, 154 146, 140 146 L108 138" fill="#f5f4ef" stroke="#d8d5cc" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="62" y1="54" x2="90" y2="54" stroke="#b8b4aa" stroke-width="3"/>
+</svg>

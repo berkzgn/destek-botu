@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Stretch Chino Pants">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M70 38 L130 38 L138 164 L108 164 L100 92 L92 164 L62 164 Z" fill="#b8a582" stroke="#978462" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="70" y1="48" x2="130" y2="48" stroke="#79684a" stroke-width="2"/>
+        <line x1="100" y1="48" x2="100" y2="78" stroke="#79684a" stroke-width="2"/>
+        <path d="M72 52 Q84 62 88 46 M128 52 Q116 62 112 46" fill="none" stroke="#79684a" stroke-width="2"/>
+</svg>

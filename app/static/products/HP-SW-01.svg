@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Merino Crewneck Sweater">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M40 120 L58 46 L80 42 Q100 54 120 42 L142 46 L160 120 L144 124 L132 76 L132 162 L68 162 L68 76 L56 124 Z" fill="#c59b6d" stroke="#a57c4f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 42 Q100 56 120 42" fill="none" stroke="#876138" stroke-width="3"/>
+        <line x1="68" y1="154" x2="132" y2="154" stroke="#876138" stroke-width="2.5"/>
+</svg>

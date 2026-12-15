@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Oxford Button-Down Shirt">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M46 66 L70 42 L84 40 L100 52 L116 40 L130 42 L154 66 L142 86 L130 78 L130 162 L70 162 L70 78 L58 86 Z" fill="#bfd4e6" stroke="#95b4cf" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M84 40 L92 60 L100 52 L108 60 L116 40" fill="none" stroke="#6f93b3" stroke-width="2"/>
+        <line x1="100" y1="52" x2="100" y2="162" stroke="#6f93b3" stroke-width="1.5"/>
+        <circle cx="100" cy="74" r="2.2" fill="#6f93b3"/><circle cx="100" cy="94" r="2.2" fill="#6f93b3"/><circle cx="100" cy="114" r="2.2" fill="#6f93b3"/><circle cx="100" cy="134" r="2.2" fill="#6f93b3"/><circle cx="100" cy="152" r="2.2" fill="#6f93b3"/>
+</svg>

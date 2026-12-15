@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Water-Resistant Chore Jacket">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M38 122 L56 48 L82 40 L100 50 L118 40 L144 48 L162 122 L144 126 L132 76 L132 164 L68 164 L68 76 L56 126 Z" fill="#c29b6c" stroke="#9e794c" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="74" y="114" width="18" height="22" rx="2" fill="none" stroke="#7d5e37" stroke-width="2"/>
+        <rect x="108" y="114" width="18" height="22" rx="2" fill="none" stroke="#7d5e37" stroke-width="2"/>
+        <line x1="100" y1="50" x2="100" y2="164" stroke="#7d5e37" stroke-width="1.8"/>
+</svg>

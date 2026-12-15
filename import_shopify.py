@@ -26,7 +26,8 @@ def main(csv_yolu: str, cikis: str):
                     "price_usd": float(r.get("Variant Price") or 0),
                     "material": None, "colors": [], "sizes": [], "stock_by_size": {},
                     "fit_notes": temiz(r.get("Body (HTML)", ""))[:1500] or None,
-                    "care": None, "returnable": True, "_opts": {},
+                    "care": None, "image_url": (r.get("Image Src") or "").strip() or None,
+                    "returnable": True, "_opts": {},
                 }
                 for i in (1, 2, 3):
                     ad = (r.get(f"Option{i} Name") or "").strip().lower()

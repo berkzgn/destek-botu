@@ -29,7 +29,8 @@
     },
     "fit_notes": "True to size, relaxed through the body.",
     "care": "Machine wash cold, tumble dry low.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-TS-01.svg"
   },
   {
     "sku": "HP-TS-02",
@@ -60,7 +61,8 @@
     },
     "fit_notes": "Boxy, oversized fit. Size down for a regular fit.",
     "care": "Machine wash cold, hang dry to avoid shrinkage.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-TS-02.svg"
   },
   {
     "sku": "HP-LS-01",
@@ -88,7 +90,8 @@
     },
     "fit_notes": "Slim fit. Size up if between sizes.",
     "care": "Machine wash cold, lay flat to dry.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-LS-01.svg"
   },
   {
     "sku": "HP-SH-01",
@@ -119,7 +122,8 @@
     },
     "fit_notes": "Tailored fit through chest and waist.",
     "care": "Machine wash warm, iron on medium.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-SH-01.svg"
   },
   {
     "sku": "HP-SH-02",
@@ -148,7 +152,8 @@
     },
     "fit_notes": "Relaxed fit with a boxy cut.",
     "care": "Hand wash or gentle cycle cold. Linen softens with each wash.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-SH-02.svg"
   },
   {
     "sku": "HP-HD-01",
@@ -180,7 +185,8 @@
     },
     "fit_notes": "Regular fit. Size up for an oversized look.",
     "care": "Machine wash cold inside out, tumble dry low.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-HD-01.svg"
   },
   {
     "sku": "HP-HD-02",
@@ -210,7 +216,8 @@
     },
     "fit_notes": "Regular fit.",
     "care": "Machine wash cold, tumble dry low.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-HD-02.svg"
   },
   {
     "sku": "HP-SW-01",
@@ -239,7 +246,8 @@
     },
     "fit_notes": "Slim fit. Size up for layering over shirts.",
     "care": "Hand wash cold or dry clean. Lay flat to dry.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-SW-01.svg"
   },
   {
     "sku": "HP-JN-01",
@@ -269,7 +277,8 @@
     },
     "fit_notes": "Slim through thigh, tapered leg. Inseam 32 in. Waist sizes in inches.",
     "care": "Wash inside out, cold. Hang dry to preserve color.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-JN-01.svg"
   },
   {
     "sku": "HP-JN-02",
@@ -299,7 +308,8 @@
     },
     "fit_notes": "Relaxed thigh, straight leg. Rigid denim stretches about half a size with wear.",
     "care": "Wash rarely, inside out, cold.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-JN-02.svg"
   },
   {
     "sku": "HP-CH-01",
@@ -331,7 +341,8 @@
     },
     "fit_notes": "Slim fit. Inseam 32 in.",
     "care": "Machine wash cold, tumble dry low.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-CH-01.svg"
   },
   {
     "sku": "HP-JG-01",
@@ -361,7 +372,8 @@
     },
     "fit_notes": "Regular fit with tapered cuffs.",
     "care": "Machine wash cold, tumble dry low.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-JG-01.svg"
   },
   {
     "sku": "HP-JK-01",
@@ -389,7 +401,8 @@
     },
     "fit_notes": "Regular fit, room for a sweater underneath.",
     "care": "Spot clean. Do not tumble dry.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-JK-01.svg"
   },
   {
     "sku": "HP-JK-02",
@@ -420,7 +433,8 @@
     },
     "fit_notes": "Regular fit. Packs into its own pocket.",
     "care": "Machine wash cold on gentle, tumble dry low with dryer balls.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-JK-02.svg"
   },
   {
     "sku": "HP-DR-01",
@@ -449,7 +463,8 @@
     },
     "fit_notes": "Body-con fit. Very stretchy; true to size.",
     "care": "Machine wash cold, lay flat to dry.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-DR-01.svg"
   },
   {
     "sku": "HP-DR-02",
@@ -477,7 +492,8 @@
     },
     "fit_notes": "Adjustable wrap tie; fits a range of sizes.",
     "care": "Hand wash cold, line dry.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-DR-02.svg"
   },
   {
     "sku": "HP-AC-01",
@@ -498,7 +514,8 @@
     },
     "fit_notes": "One size fits most adults.",
     "care": "Hand wash cold, lay flat.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-AC-01.svg"
   },
   {
     "sku": "HP-AC-02",
@@ -518,7 +535,8 @@
     },
     "fit_notes": "15 x 16 in with 10 in handle drop. Fits a 14-inch laptop.",
     "care": "Spot clean.",
-    "returnable": true
+    "returnable": true,
+    "image_url": "/static/products/HP-AC-02.svg"
   },
   {
     "sku": "HP-AC-03",
@@ -541,6 +559,7 @@
     },
     "fit_notes": "Choose by US shoe size. Socks are final sale for hygiene reasons.",
     "care": "Machine wash warm, tumble dry low.",
-    "returnable": false
+    "returnable": false,
+    "image_url": "/static/products/HP-AC-03.svg"
   }
 ]

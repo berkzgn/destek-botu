@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Heavyweight Boxy Tee">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M44 58 L68 42 L80 42 Q100 56 120 42 L132 42 L156 58 L146 84 L132 76 L132 162 L68 162 L68 76 L54 84 Z" fill="#f0ede4" stroke="#d1ccc0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 42 Q100 58 120 42" fill="none" stroke="#b2ada0" stroke-width="2.5"/>
+</svg>

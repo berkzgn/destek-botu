@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ribbed Beanie">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M56 122 C56 64, 144 64, 144 122 Z" fill="#2b2e30" stroke="#181a1c" stroke-width="2.5"/>
+        <rect x="52" y="116" width="96" height="28" rx="8" fill="#2b2e30" stroke="#181a1c" stroke-width="2.5"/>
+        <line x1="76" y1="116" x2="76" y2="144" stroke="#45494d" stroke-width="1.8"/>
+        <line x1="100" y1="116" x2="100" y2="144" stroke="#45494d" stroke-width="1.8"/>
+        <line x1="124" y1="116" x2="124" y2="144" stroke="#45494d" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Linen Wrap Dress">
+  <rect width="200" height="200" rx="18" fill="#f3f1eb"/>
+  
+        <path d="M76 36 L86 36 L100 54 L114 36 L124 36 L126 86 L142 166 L58 166 L74 86 Z" fill="#f5f4ef" stroke="#d8d5cc" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M74 88 L126 88 M108 88 L116 112" stroke="#b8b4aa" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>
